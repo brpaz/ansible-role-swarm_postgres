@@ -18,7 +18,6 @@ The following is a set of guidelines for contributing to this Ansible role. Thes
   - [Code Style and Standards](#code-style-and-standards)
   - [Running Tests](#running-tests)
   - [Release Process](#release-process)
-    - [Release Drafter](#release-drafter)
   - [Thank You!](#thank-you)
 
 ## Development Environment Setup
@@ -148,21 +147,9 @@ task lint
 
 We use Semantic Versioning for releases.
 
-### Release Drafter
+This project uses [draftsman](https://github.com/brpaz/draftsman) to draft release notes from [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). A push to `main` updates the draft release, and publishing the draft releases the version.
 
-This project uses [Release Drafter](https://github.com/release-drafter/release-drafter) to automatically draft release notes based on merged pull requests.
-
-1. Pull requests are automatically categorized based on their labels and commit messages.
-2. When PRs are merged to the `main` branch, Release Drafter updates the draft release.
-3. When ready to create a new release, the maintainer will:
-   - Review and edit the draft release notes
-   - Set the appropriate version number
-   - Publish the release
-
-The version is determined by the labels applied to the PRs merged since the last release:
-- `breaking`: Major version bump
-- `feature` or `enhancement`: Minor version bump
-- `bug` or `fix`: Patch version bump
+The commit types since the last release set the version: a breaking change bumps the major version, `feat` the minor, anything else the patch. A commit with `[skip changelog]` in its message is left out of the notes.
 
 ## Thank You!
 
